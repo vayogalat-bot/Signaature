@@ -1,0 +1,1879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Signature Restaurant & Cafe Malta</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --midnight: #0B0914;
+    --deep: #130F22;
+    --gold: #C9A227;
+    --gold-light: #E8C56A;
+    --saffron: #E07B2A;
+    --ivory: #FAF6EE;
+    --ivory-dim: #F0E9D8;
+    --terracotta: #B8401A;
+    --smoke: rgba(250,246,238,0.07);
+    --smoke2: rgba(201,162,39,0.12);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--midnight);
+    color: var(--ivory);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── ORNAMENT ── */
+  .orn {
+    display: inline-block;
+    width: 48px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    vertical-align: middle;
+    margin: 0 12px;
+  }
+  .orn-block {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    margin-bottom: 1.2rem;
+  }
+  .orn-diamond {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+  .orn-line {
+    flex: 1;
+    max-width: 80px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold));
+  }
+  .orn-line.r { background: linear-gradient(270deg, transparent, var(--gold)); }
+
+  /* ── NAVBAR ── */
+  #navbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    padding: 1.2rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background 0.5s, backdrop-filter 0.5s, box-shadow 0.5s;
+  }
+  #navbar.scrolled {
+    background: rgba(11,9,20,0.95);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 1px 0 rgba(201,162,39,0.2);
+  }
+  .nav-logo {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1rem;
+    letter-spacing: 0.06em;
+    color: var(--gold);
+    text-decoration: none;
+    line-height: 1.2;
+  }
+  .nav-logo span { display: block; font-size: 0.6rem; letter-spacing: 0.25em; color: var(--ivory); text-transform: uppercase; font-family: 'Montserrat', sans-serif; font-weight: 400; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    color: rgba(250,246,238,0.7);
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 400;
+    transition: color 0.3s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: -4px; left: 0; right: 0; height: 1px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+  .nav-reserve {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 0.5rem 1.4rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 500;
+    transition: background 0.3s, color 0.3s;
+    text-decoration: none;
+  }
+  .nav-reserve:hover { background: var(--gold); color: var(--midnight); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 50% 110%, rgba(224,123,42,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 80% 20%, rgba(201,162,39,0.1) 0%, transparent 50%),
+      linear-gradient(160deg, #0B0914 0%, #1A0F2E 50%, #0B0914 100%);
+  }
+  .hero-pattern {
+    position: absolute; inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 59px, rgba(201,162,39,0.04) 60px),
+      repeating-linear-gradient(90deg, transparent, transparent 59px, rgba(201,162,39,0.04) 60px);
+    opacity: 0.6;
+  }
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    animation: orb-drift 12s ease-in-out infinite alternate;
+  }
+  .orb1 { width: 500px; height: 500px; background: rgba(201,162,39,0.07); top: -100px; left: -100px; animation-duration: 14s; }
+  .orb2 { width: 400px; height: 400px; background: rgba(224,123,42,0.08); bottom: -80px; right: -80px; animation-duration: 10s; animation-direction: alternate-reverse; }
+  @keyframes orb-drift { 0% { transform: translate(0,0) scale(1); } 100% { transform: translate(60px, 40px) scale(1.15); } }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center;
+    padding: 0 2rem;
+  }
+  .hero-eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.4rem;
+    opacity: 0;
+    animation: fade-up 0.9s ease 0.3s forwards;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.2rem, 7vw, 6.5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    color: var(--ivory);
+    margin-bottom: 0.3rem;
+    opacity: 0;
+    animation: fade-up 0.9s ease 0.5s forwards;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+    font-weight: 400;
+  }
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(250,246,238,0.65);
+    margin: 1.2rem 0 2.5rem;
+    opacity: 0;
+    animation: fade-up 0.9s ease 0.7s forwards;
+  }
+  .hero-badges {
+    display: flex; flex-wrap: wrap; gap: 1rem;
+    justify-content: center;
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fade-up 0.9s ease 0.9s forwards;
+  }
+  .badge {
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    border: 1px solid rgba(201,162,39,0.35);
+    padding: 0.35rem 0.9rem;
+    border-radius: 0;
+  }
+  .hero-ctas {
+    display: flex; gap: 1.2rem; justify-content: center; flex-wrap: wrap;
+    opacity: 0;
+    animation: fade-up 0.9s ease 1.1s forwards;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--midnight);
+    padding: 0.85rem 2.2rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 600;
+    font-family: 'Montserrat', sans-serif;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--ivory);
+    padding: 0.85rem 2.2rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 500;
+    font-family: 'Montserrat', sans-serif;
+    border: 1px solid rgba(250,246,238,0.3);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: border-color 0.3s, color 0.3s, transform 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+  .hero-rating {
+    position: absolute;
+    bottom: 3rem; left: 50%;
+    transform: translateX(-50%);
+    display: flex; align-items: center; gap: 1.5rem;
+    opacity: 0;
+    animation: fade-up 0.9s ease 1.3s forwards;
+  }
+  .rating-stars { color: var(--gold); font-size: 1.1rem; letter-spacing: 2px; }
+  .rating-score {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .rating-meta { font-size: 0.65rem; letter-spacing: 0.1em; color: rgba(250,246,238,0.5); text-transform: uppercase; }
+  .scroll-hint {
+    position: absolute; bottom: 1.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    opacity: 0;
+    animation: fade-in 1s ease 1.8s forwards;
+  }
+  .scroll-hint span { font-size: 0.55rem; letter-spacing: 0.25em; text-transform: uppercase; color: rgba(250,246,238,0.3); }
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, rgba(201,162,39,0.6), transparent);
+    animation: scroll-pulse 2s ease-in-out infinite;
+  }
+  @keyframes scroll-pulse { 0%,100% { transform: scaleY(1); opacity: 0.6; } 50% { transform: scaleY(0.7); opacity: 1; } }
+
+  @keyframes fade-up { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 0; }
+  .container { max-width: 1180px; margin: 0 auto; padding: 0 2.5rem; }
+
+  .section-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+    text-align: center;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    text-align: center;
+    color: var(--ivory);
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+  .section-title em { font-style: italic; color: var(--gold); font-weight: 400; }
+  .section-desc {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: rgba(250,246,238,0.55);
+    text-align: center;
+    max-width: 560px;
+    margin: 0 auto 4rem;
+    line-height: 1.8;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--deep); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .about-visual {
+    position: relative;
+  }
+  .about-img-frame {
+    aspect-ratio: 3/4;
+    background: linear-gradient(135deg, rgba(201,162,39,0.15), rgba(224,123,42,0.08));
+    border: 1px solid rgba(201,162,39,0.2);
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .about-img-frame::before {
+    content: '';
+    position: absolute; top: 12px; left: 12px; right: -12px; bottom: -12px;
+    border: 1px solid rgba(201,162,39,0.12);
+    z-index: -1;
+  }
+  .about-plate-icon {
+    font-size: 5rem;
+    opacity: 0.15;
+  }
+  .about-inner-pattern {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 30% 30%, rgba(201,162,39,0.12) 0%, transparent 50%),
+      radial-gradient(circle at 70% 70%, rgba(224,123,42,0.1) 0%, transparent 50%);
+  }
+  .about-stat {
+    position: absolute;
+    background: var(--midnight);
+    border: 1px solid rgba(201,162,39,0.25);
+    padding: 1rem 1.5rem;
+  }
+  .about-stat.s1 { bottom: -1.5rem; right: -2rem; }
+  .about-stat.s2 { top: 2rem; right: -2.5rem; }
+  .about-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .about-stat-lbl { font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(250,246,238,0.5); margin-top: 4px; }
+  .about-text {}
+  .about-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 700;
+    color: var(--ivory);
+    line-height: 1.25;
+    margin-bottom: 1.5rem;
+  }
+  .about-text h2 em { font-style: italic; color: var(--gold); font-weight: 400; }
+  .about-text p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: rgba(250,246,238,0.65);
+    margin-bottom: 1.2rem;
+  }
+  .about-pills { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2rem; }
+  .pill {
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    border: 1px solid rgba(201,162,39,0.3);
+    padding: 0.3rem 0.8rem;
+    transition: background 0.3s;
+  }
+  .pill:hover { background: rgba(201,162,39,0.1); }
+
+  /* ── MENU ── */
+  #menu { background: var(--midnight); position: relative; overflow: hidden; }
+  #menu::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 50%, rgba(201,162,39,0.04) 0%, transparent 70%);
+  }
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: rgba(201,162,39,0.08);
+  }
+  .menu-card {
+    background: var(--midnight);
+    padding: 2.5rem 2rem;
+    position: relative;
+    cursor: pointer;
+    transition: background 0.4s;
+    overflow: hidden;
+  }
+  .menu-card::before {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    transform: scaleX(0);
+    transition: transform 0.4s;
+  }
+  .menu-card:hover { background: rgba(201,162,39,0.05); }
+  .menu-card:hover::before { transform: scaleX(1); }
+  .menu-card-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+  .menu-card-tag {
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  .menu-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--ivory);
+    margin-bottom: 0.6rem;
+  }
+  .menu-card p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.95rem;
+    font-style: italic;
+    color: rgba(250,246,238,0.5);
+    line-height: 1.7;
+  }
+  .menu-cta-wrap { text-align: center; margin-top: 3.5rem; }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--deep); }
+  .exp-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+  .exp-card {
+    padding: 2rem 1.5rem;
+    border: 1px solid rgba(201,162,39,0.12);
+    position: relative;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .exp-card:hover { border-color: rgba(201,162,39,0.4); transform: translateY(-4px); }
+  .exp-card-icon {
+    width: 44px; height: 44px;
+    border: 1px solid rgba(201,162,39,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 1.2rem;
+    transition: background 0.3s;
+  }
+  .exp-card:hover .exp-card-icon { background: rgba(201,162,39,0.1); }
+  .exp-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ivory);
+    margin-bottom: 0.5rem;
+  }
+  .exp-card p {
+    font-size: 0.72rem;
+    line-height: 1.7;
+    color: rgba(250,246,238,0.45);
+    letter-spacing: 0.02em;
+  }
+
+  /* ── REVIEWS ── */
+  #reviews { background: var(--midnight); }
+  .reviews-rail-outer { overflow: hidden; position: relative; }
+  .reviews-rail-outer::before,
+  .reviews-rail-outer::after {
+    content: '';
+    position: absolute; top: 0; bottom: 0; width: 80px; z-index: 2;
+  }
+  .reviews-rail-outer::before { left: 0; background: linear-gradient(to right, var(--midnight), transparent); }
+  .reviews-rail-outer::after { right: 0; background: linear-gradient(to left, var(--midnight), transparent); }
+  .reviews-rail {
+    display: flex;
+    gap: 1.5rem;
+    width: max-content;
+    animation: rail-scroll 35s linear infinite;
+  }
+  .reviews-rail:hover { animation-play-state: paused; }
+  @keyframes rail-scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  .review-card {
+    width: 340px;
+    flex-shrink: 0;
+    border: 1px solid rgba(201,162,39,0.12);
+    padding: 2rem;
+    background: var(--deep);
+    position: relative;
+  }
+  .review-card::before {
+    content: '\201C';
+    position: absolute;
+    top: 1rem; right: 1.5rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    color: rgba(201,162,39,0.1);
+    line-height: 1;
+  }
+  .review-stars { color: var(--gold); font-size: 0.8rem; letter-spacing: 2px; margin-bottom: 1rem; }
+  .review-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-style: italic;
+    line-height: 1.8;
+    color: rgba(250,246,238,0.7);
+    margin-bottom: 1.5rem;
+  }
+  .review-author { display: flex; align-items: center; gap: 0.8rem; }
+  .review-avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: rgba(201,162,39,0.15);
+    border: 1px solid rgba(201,162,39,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--gold);
+  }
+  .review-name { font-size: 0.72rem; font-weight: 500; color: var(--ivory); letter-spacing: 0.05em; }
+  .review-date { font-size: 0.6rem; color: rgba(250,246,238,0.35); margin-top: 2px; }
+
+  /* ── AMENITIES ── */
+  #amenities { background: var(--deep); }
+  .amenities-tabs {
+    display: flex; gap: 0; justify-content: center;
+    margin-bottom: 3rem;
+    border-bottom: 1px solid rgba(201,162,39,0.15);
+  }
+  .amenity-tab {
+    padding: 0.7rem 1.8rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(250,246,238,0.4);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s;
+    font-family: 'Montserrat', sans-serif;
+    background: none;
+    border-left: none; border-right: none; border-top: none;
+  }
+  .amenity-tab.active,
+  .amenity-tab:hover { color: var(--gold); border-bottom-color: var(--gold); }
+  .amenity-panel { display: none; }
+  .amenity-panel.active { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 1rem; }
+  .amenity-item {
+    display: flex; align-items: flex-start; gap: 0.7rem;
+    padding: 1rem;
+    border: 1px solid rgba(201,162,39,0.08);
+    transition: border-color 0.3s;
+  }
+  .amenity-item:hover { border-color: rgba(201,162,39,0.3); }
+  .amenity-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+  .amenity-name { font-size: 0.7rem; letter-spacing: 0.05em; color: rgba(250,246,238,0.6); line-height: 1.5; }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--midnight);
+    position: relative;
+    overflow: hidden;
+  }
+  #contact::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 70% at 50% 50%, rgba(224,123,42,0.06) 0%, transparent 70%);
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+    position: relative;
+  }
+  .contact-info {}
+  .info-block { margin-bottom: 2.5rem; }
+  .info-label {
+    font-size: 0.58rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  .info-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--ivory);
+    line-height: 1.6;
+  }
+  .info-sub {
+    font-size: 0.7rem;
+    color: rgba(250,246,238,0.4);
+    letter-spacing: 0.05em;
+    margin-top: 4px;
+  }
+  .hours-row {
+    display: flex; justify-content: space-between;
+    font-size: 0.72rem;
+    color: rgba(250,246,238,0.5);
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(201,162,39,0.06);
+    letter-spacing: 0.05em;
+  }
+  .hours-row .day { color: rgba(250,246,238,0.35); }
+  .hours-row.today { color: var(--gold); }
+  .hours-row.today .day { color: var(--gold-light); }
+  .status-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--saffron);
+    margin-bottom: 1rem;
+  }
+  .status-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--saffron);
+    animation: dot-pulse 2s ease-in-out infinite;
+  }
+  @keyframes dot-pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+  .contact-form-wrap {}
+  .form-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--ivory);
+    margin-bottom: 0.3rem;
+  }
+  .form-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: rgba(250,246,238,0.45);
+    margin-bottom: 2rem;
+  }
+  .form-group { margin-bottom: 1.2rem; }
+  .form-group label {
+    display: block;
+    font-size: 0.58rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(250,246,238,0.4);
+    margin-bottom: 0.5rem;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: rgba(250,246,238,0.03);
+    border: 1px solid rgba(201,162,39,0.15);
+    color: var(--ivory);
+    padding: 0.75rem 1rem;
+    font-size: 0.8rem;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    transition: border-color 0.3s;
+    outline: none;
+    appearance: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--gold); background: rgba(201,162,39,0.04); }
+  .form-group select option { background: var(--deep); }
+  .form-group textarea { resize: vertical; min-height: 90px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-submit {
+    width: 100%;
+    background: var(--gold);
+    color: var(--midnight);
+    border: none;
+    padding: 1rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 600;
+    font-family: 'Montserrat', sans-serif;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+    margin-top: 0.5rem;
+  }
+  .form-submit:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #06050D;
+    padding: 3rem 0 2rem;
+    border-top: 1px solid rgba(201,162,39,0.1);
+  }
+  .footer-inner {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 2rem;
+    max-width: 1180px; margin: 0 auto; padding: 0 2.5rem;
+  }
+  .footer-logo {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1rem;
+    color: var(--gold);
+    letter-spacing: 0.06em;
+  }
+  .footer-logo span { display: block; font-size: 0.58rem; font-family: 'Montserrat', sans-serif; font-weight: 300; letter-spacing: 0.2em; color: rgba(250,246,238,0.4); margin-top: 4px; }
+  .footer-links { display: flex; gap: 2rem; list-style: none; }
+  .footer-links a { font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(250,246,238,0.35); text-decoration: none; transition: color 0.3s; }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-copy { font-size: 0.6rem; color: rgba(250,246,238,0.2); letter-spacing: 0.1em; }
+  .footer-divider { border: none; border-top: 1px solid rgba(201,162,39,0.06); margin: 2rem 0 1.5rem; }
+  .footer-bottom { max-width: 1180px; margin: 0 auto; padding: 0 2.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+  .footer-bottom-txt { font-size: 0.58rem; color: rgba(250,246,238,0.2); letter-spacing: 0.08em; }
+  .social-row { display: flex; gap: 1rem; }
+  .social-btn {
+    width: 32px; height: 32px;
+    border: 1px solid rgba(201,162,39,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem;
+    color: rgba(250,246,238,0.4);
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color 0.3s, color 0.3s, background 0.3s;
+  }
+  .social-btn:hover { border-color: var(--gold); color: var(--gold); background: rgba(201,162,39,0.08); }
+
+  /* ── REVEAL ANIMATIONS ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── TOAST ── */
+  #toast {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 9999;
+    background: var(--gold);
+    color: var(--midnight);
+    padding: 1rem 1.8rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    font-family: 'Montserrat', sans-serif;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.4s ease;
+    pointer-events: none;
+  }
+  #toast.show { transform: translateY(0); opacity: 1; }
+
+  /* ── MOBILE HAMBURGER ── */
+  .nav-hamburger {
+    display: none; flex-direction: column; gap: 4px; cursor: pointer; padding: 4px;
+    background: none; border: none;
+  }
+  .nav-hamburger span { display: block; width: 24px; height: 1px; background: var(--gold); transition: all 0.3s; }
+  .mobile-menu {
+    display: none;
+    position: fixed; inset: 0; z-index: 999;
+    background: rgba(11,9,20,0.97);
+    flex-direction: column; align-items: center; justify-content: center; gap: 2.5rem;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--ivory);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .mobile-menu a:hover { color: var(--gold); }
+  .mobile-close {
+    position: absolute; top: 2rem; right: 2rem;
+    background: none; border: none; color: var(--gold); font-size: 2rem; cursor: pointer;
+  }
+
+  /* ── MENU TABS & PANELS ── */
+  .menu-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+    margin-bottom: 3rem;
+  }
+  .menu-tab {
+    background: transparent;
+    border: 1px solid rgba(201,162,39,0.2);
+    color: rgba(250,246,238,0.5);
+    padding: 0.55rem 1.1rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 400;
+    cursor: pointer;
+    transition: all 0.3s;
+    white-space: nowrap;
+  }
+  .menu-tab:hover { color: var(--gold); border-color: rgba(201,162,39,0.5); }
+  .menu-tab.active { background: rgba(201,162,39,0.1); border-color: var(--gold); color: var(--gold); }
+  .special-tab { border-color: rgba(184,64,26,0.5); color: rgba(224,123,42,0.7); }
+  .special-tab.active { background: rgba(184,64,26,0.15); border-color: var(--saffron); color: var(--saffron); }
+
+  .menu-panel { display: none; }
+  .menu-panel.active { display: block; animation: panel-in 0.4s ease; }
+  @keyframes panel-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+  .menu-panel-note {
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: rgba(250,246,238,0.4);
+    margin-bottom: 2rem;
+    letter-spacing: 0.03em;
+  }
+
+  .dish-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: rgba(201,162,39,0.08);
+  }
+  .dish-grid-sm { grid-template-columns: repeat(4, 1fr); }
+
+  .dish-card {
+    background: var(--midnight);
+    padding: 1.8rem 1.6rem;
+    transition: background 0.35s;
+    position: relative;
+    overflow: hidden;
+  }
+  .dish-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201,162,39,0.3), transparent);
+    transform: scaleX(0);
+    transition: transform 0.35s;
+  }
+  .dish-card:hover { background: rgba(201,162,39,0.04); }
+  .dish-card:hover::after { transform: scaleX(1); }
+
+  .dish-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.9rem;
+  }
+  .dish-icon { font-size: 1.6rem; line-height: 1; }
+  .dish-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.02em;
+  }
+  .dish-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ivory);
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+  }
+  .dish-desc {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.9rem;
+    font-style: italic;
+    color: rgba(250,246,238,0.48);
+    line-height: 1.7;
+    margin-bottom: 0.9rem;
+  }
+  .dish-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .dtag {
+    font-size: 0.5rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    border: 1px solid rgba(201,162,39,0.2);
+    padding: 2px 7px;
+  }
+  .weekend-card { border: 1px solid rgba(201,162,39,0.2); }
+
+  /* ── CHRISTMAS SET MENU ── */
+  .xmas-banner {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(184,64,26,0.4);
+    margin-bottom: 2.5rem;
+    text-align: center;
+    padding: 3rem 2rem;
+  }
+  .xmas-banner-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(184,64,26,0.12) 0%, rgba(201,162,39,0.08) 50%, rgba(184,64,26,0.12) 100%);
+  }
+  .xmas-banner-content { position: relative; z-index: 1; }
+  .xmas-eyebrow { font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--saffron); margin-bottom: 0.8rem; }
+  .xmas-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    color: var(--ivory);
+    margin-bottom: 1rem;
+  }
+  .xmas-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .xmas-price span { font-size: 1rem; font-weight: 400; font-style: italic; color: rgba(250,246,238,0.5); margin-left: 8px; }
+  .xmas-kids { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(250,246,238,0.4); margin-top: 0.6rem; }
+
+  .xmas-courses {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5px;
+    background: rgba(201,162,39,0.08);
+    margin-bottom: 2.5rem;
+  }
+  .course-block { background: var(--midnight); padding: 1.8rem 1.5rem; }
+  .course-divider { display: none; }
+  .course-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--saffron);
+    margin-bottom: 1.2rem;
+    font-weight: 500;
+  }
+  .course-item {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: rgba(250,246,238,0.7);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 0.6rem;
+    font-style: italic;
+  }
+  .ci-dot {
+    width: 5px; height: 5px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+  .xmas-cta { text-align: center; }
+
+  @media (max-width: 900px) {
+    .dish-grid { grid-template-columns: 1fr 1fr; }
+    .dish-grid-sm { grid-template-columns: 1fr 1fr; }
+    .xmas-courses { grid-template-columns: 1fr 1fr; }
+    .nav-links, .nav-reserve { display: none; }
+    .nav-hamburger { display: flex; }
+    #navbar { padding: 1rem 1.5rem; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .about-stat.s2 { right: 0; top: auto; bottom: -1rem; }
+    .about-stat.s1 { right: 0; bottom: -3rem; }
+    .menu-grid { grid-template-columns: 1fr 1fr; }
+    .exp-grid { grid-template-columns: 1fr 1fr; }
+    section { padding: 4rem 0; }
+  }
+  @media (max-width: 600px) {
+    .menu-grid { grid-template-columns: 1fr; }
+    .exp-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-title { font-size: 2.5rem; }
+    .footer-inner { flex-direction: column; text-align: center; }
+    .footer-links { flex-wrap: wrap; justify-content: center; }
+    .dish-grid { grid-template-columns: 1fr; }
+    .dish-grid-sm { grid-template-columns: 1fr 1fr; }
+    .xmas-courses { grid-template-columns: 1fr; }
+    .menu-tabs { gap: 4px; }
+    .menu-tab { font-size: 0.55rem; padding: 0.45rem 0.7rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">Signature<span>Restaurant & Cafe Malta</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#amenities">Amenities</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-reserve">Reserve a Table</a>
+  <button class="nav-hamburger" id="hamBtn" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose">✕</button>
+  <a href="#about" class="mob-link">About</a>
+  <a href="#menu" class="mob-link">Menu</a>
+  <a href="#experience" class="mob-link">Experience</a>
+  <a href="#reviews" class="mob-link">Reviews</a>
+  <a href="#amenities" class="mob-link">Amenities</a>
+  <a href="#contact" class="mob-link">Contact</a>
+  <a href="#contact" class="btn-primary mob-link">Reserve a Table</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">St Paul's Bay, Malta &nbsp;·&nbsp; Topaz Hotel</p>
+    <h1 class="hero-title">Where Flavour<br>Meets <em>Artistry</em></h1>
+    <p class="hero-subtitle">Authentic Asian cuisine in the heart of the Mediterranean</p>
+    <div class="hero-badges">
+      <span class="badge">Halal Certified</span>
+      <span class="badge">Women-Owned</span>
+      <span class="badge">LGBTQ+ Friendly</span>
+      <span class="badge">Live Music</span>
+      <span class="badge">Fine Cocktails</span>
+    </div>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn-primary">Reserve a Table</a>
+      <a href="#menu" class="btn-ghost">Explore Menu</a>
+    </div>
+  </div>
+  <div class="hero-rating">
+    <div class="rating-score">4.8</div>
+    <div>
+      <div class="rating-stars">★★★★★</div>
+      <div class="rating-meta">360 Reviews · Google</div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <div class="about-img-frame">
+          <div class="about-inner-pattern"></div>
+          <div style="text-align:center;z-index:1;position:relative;">
+            <div style="font-family:'Cinzel Decorative',serif;font-size:1.6rem;color:rgba(201,162,39,0.4);line-height:1.4;">Signature</div>
+            <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1rem;color:rgba(250,246,238,0.2);margin-top:0.5rem;">Est. Malta</div>
+          </div>
+        </div>
+        <div class="about-stat s2">
+          <div class="about-stat-num">4.8</div>
+          <div class="about-stat-lbl">Google Rating</div>
+        </div>
+        <div class="about-stat s1">
+          <div class="about-stat-num">360+</div>
+          <div class="about-stat-lbl">Happy Guests</div>
+        </div>
+      </div>
+      <div class="about-text reveal">
+        <div class="section-label" style="text-align:left;">Our Story</div>
+        <h2>A <em>Culinary Journey</em><br>in the Mediterranean</h2>
+        <p>Nestled within the Topaz Hotel along the sun-drenched shores of St Paul's Bay, Signature Restaurant & Cafe Malta is a celebration of bold Asian flavours — crafted with care, served with warmth.</p>
+        <p>From fragrant Biryani to pillowy Garlic Naan, our kitchen honours authentic recipes while embracing the vibrant spirit of Malta. Women-owned and passionately run, we believe that great food should be a truly inclusive experience.</p>
+        <p>Whether you join us for a leisurely lunch, a celebratory dinner, or just a glass of something exceptional, we promise every visit will be unforgettable.</p>
+        <div class="about-pills">
+          <span class="pill">Halal Food</span>
+          <span class="pill">Organic Dishes</span>
+          <span class="pill">Vegan Options</span>
+          <span class="pill">Cocktail Bar</span>
+          <span class="pill">Live Music</span>
+          <span class="pill">Private Catering</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="container">
+    <div class="section-label reveal">Our Full Menu</div>
+    <h2 class="section-title reveal">Taste the <em>Signature</em></h2>
+    <p class="section-desc reveal">From the spice markets of the East to your table on the Mediterranean — every dish crafted with care, every price honest.</p>
+
+    <!-- MENU CATEGORY TABS -->
+    <div class="menu-tabs reveal">
+      <button class="menu-tab active" data-menu="combos">🍽️ Winter Combos</button>
+      <button class="menu-tab" data-menu="biryani">🍛 Biryani</button>
+      <button class="menu-tab" data-menu="wraps">🌯 Wraps & Burgers</button>
+      <button class="menu-tab" data-menu="breakfast">🍳 Breakfast</button>
+      <button class="menu-tab" data-menu="sides">🫓 Sides</button>
+      <button class="menu-tab" data-menu="drinks">🥛 Thandai</button>
+      <button class="menu-tab" data-menu="desserts">🍮 Meetha</button>
+      <button class="menu-tab special-tab" data-menu="xmas">🎄 Set Menu</button>
+    </div>
+
+    <!-- WINTER COMBOS -->
+    <div class="menu-panel active" id="mpanel-combos">
+      <div class="menu-panel-note">All combos served with Naan or Pulao Rice</div>
+      <div class="dish-grid">
+        <div class="dish-card">
+          <div class="dish-top">
+            <div class="dish-icon">🥩</div>
+            <div class="dish-price">€9.00</div>
+          </div>
+          <div class="dish-name">Lamb &amp; Beef Combo</div>
+          <div class="dish-desc">Slow-cooked lamb and beef in a rich Mushroom Tikka Masala — bold, warming spice served with rice or naan.</div>
+          <div class="dish-tags"><span class="dtag">Halal</span><span class="dtag">Signature</span></div>
+        </div>
+        <div class="dish-card">
+          <div class="dish-top">
+            <div class="dish-icon">🍗</div>
+            <div class="dish-price">€8.00</div>
+          </div>
+          <div class="dish-name">Chicken Tikka Masala Combo</div>
+          <div class="dish-desc">Tender chicken marinated and slow-cooked in our classic tikka masala — a customer favourite.</div>
+          <div class="dish-tags"><span class="dtag">Halal</span><span class="dtag">Popular</span></div>
+        </div>
+        <div class="dish-card">
+          <div class="dish-top">
+            <div class="dish-icon">🥦</div>
+            <div class="dish-price">€7.00</div>
+          </div>
+          <div class="dish-name">Vegetable Combo</div>
+          <div class="dish-desc">Seasonal vegetables in a fragrant spiced masala sauce — hearty, wholesome, and entirely plant-based.</div>
+          <div class="dish-tags"><span class="dtag">Vegan</span><span class="dtag">Vegetarian</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BIRYANI -->
+    <div class="menu-panel" id="mpanel-biryani">
+      <div class="menu-panel-note">Dum-cooked fragrant basmati rice, slow-layered with spice</div>
+      <div class="dish-grid">
+        <div class="dish-card">
+          <div class="dish-top"><div class="dish-icon">🍛</div><div class="dish-price">€9.00</div></div>
+          <div class="dish-name">Beef Biryani</div>
+          <div class="dish-desc">Tender beef slow-cooked with saffron basmati, whole spices, and caramelised onions.</div>
+          <div class="dish-tags"><span class="dtag">Halal</span></div>
+        </div>
+        <div class="dish-card">
+          <div class="dish-top"><div class="dish-icon">🍛</div><div class="dish-price">€8.00</div></div>
+          <div class="dish-name">Lamb Biryani</div>
+          <div class="dish-desc">Succulent pieces of lamb layered with aromatic basmati and finished with golden fried onions.</div>
+          <div class="dish-tags"><span class="dtag">Halal</span><span class="dtag">Signature</span></div>
+        </div>
+        <div class="dish-card">
+          <div class="dish-top"><div class="dish-icon">🍛</div><div class="dish-price">€8.00</div></div>
+          <div class="dish-name">Chicken Biryani</div>
+          <div class="dish-desc">Marinated chicken pieces nestled in saffron-infused basmati with fragrant whole spices.</div>
+          <div class="dish-tags"><span class="dtag">Halal</span><span class="dtag">Popular</span></div>
+        </div>
+        <div class="dish-card">
+          <div class="dish-top"><div class="dish-icon">🌿</div><div class="dish-price">€7.00</div></div>
+          <div class="dish-name">Vegetable Biryani</div>
+          <div class="dish-desc">Fresh seasonal vegetables dum-cooked with basmati, saffron, and a blend of whole spices.</div>
+          <div class="dish-tags"><span class="dtag">Vegan</span><span class="dtag">Vegetarian</span></div>
+        </div>
+        <div class="dish-card">
+          <div class="dish-top"><div class="dish-icon">🍚</div><div class="dish-price">€6.00</div></div>
+          <div class="dish-name">Simple Biryani</div>
+          <div class="dish-desc">Pure and fragrant — basmati rice delicately spiced with cumin, cloves, and bay leaf.</div>
+          <div class="dish-tags"><span class="dtag">Vegetarian</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WRAPS & BURGERS -->
+    <div class="menu-panel" id="mpanel-wraps">
+      <div class="menu-panel-note">All served with seasoned fries</div>
+      <div class="dish-grid">
+        <div class="dish-card">
+          <div class="dish-top"><div class="dish-icon">🌯</div><div class="dish-price">€9.00</div></div>
+          <div class="dish-name">Shish Ke Wrap</div>
+          <div class="dish-desc">Grilled shish kebab wrapped in soft flatbread with fresh salad, garlic sauce, and pickles.</div>
+          <div class="dish-tags"><span class="dtag">Halal</span></div>
+        </div>
+        <div class="dish-card">
+          <div class="dish-top"><div class="dish-icon">🌯</div><div class="dish-price">€10.00</div></div>
+          <div class="dish-name">Seekh Kebab Wrap</div>
+          <div class="dish-desc">Spiced minced meat seekh kebab in a warm wrap with mint chutney and crisp salad.</div>
+          <div class="dish-tags"><span class="dtag">Halal</span><span class="dtag">Spiced</span></div>
+        </div>
+        <div class="dish-card">
+          <div class="dish-top"><div class="dish-icon">🍔</div><div class="dish-price">€10.00</div></div>
+          <div class="dish-name">Meat Burger</div>
+          <div class="dish-desc">Juicy seasoned patty with lettuce, tomato, cheese, and our house sauce in a brioche bun.</div>
+          <div class="dish-tags"><span class="dtag">Halal</span></div>
+        </div>
+        <div class="dish-card">
+          <div class="dish-top"><div class="dish-icon">🍔</div><div class="dish-price">€11.50</div></div>
+          <div class="dish-name">Beef Burger</div>
+          <div class="dish-desc">Premium beef patty stacked with aged cheddar, caramelised onions, gherkins, and signature sauce.</div>
+          <div class="dish-tags"><span class="dtag">Halal</span><span class="dtag">Premium</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BREAKFAST -->
+    <div class="menu-panel" id="mpanel-breakfast">
+      <div class="menu-panel-note">Served daily from 11:00 AM</div>
+      <div class="dish-grid">
+        <div class="dish-card">
+          <div class="dish-top"><div class="dish-icon">🍳</div><div class="dish-price">€4.30</div></div>
+          <div class="dish-name">Masala Omelette</div>
+          <div class="dish-desc">Fluffy eggs with onion, tomato, green chilli, and coriander — a spiced morning classic.</div>
+          <div class="dish-tags"><span class="dtag">Vegetarian</span></div>
+        </div>
+        <div class="dish-card">
+          <div class="dish-top"><div class="dish-icon">🧀</div><div class="dish-price">€4.50</div></div>
+          <div class="dish-name">Cheese Omelette</div>
+          <div class="dish-desc">Golden folded omelette filled with melted cheese — simple, satisfying, and beautifully rich.</div>
+          <div class="dish-tags"><span class="dtag">Vegetarian</span></div>
+        </div>
+        <div class="dish-card">
+          <div class="dish-top"><div class="dish-icon">🥞</div><div class="dish-price">€4.50</div></div>
+          <div class="dish-name">Pancakes</div>
+          <div class="dish-desc">Fluffy golden pancakes served with maple syrup and fresh butter — the perfect sweet start.</div>
+          <div class="dish-tags"><span class="dtag">Vegetarian</span></div>
+        </div>
+        <div class="dish-card">
+          <div class="dish-top"><div class="dish-icon">🍳</div><div class="dish-price">€5.00</div></div>
+          <div class="dish-name">Scrambled Eggs on Toast</div>
+          <div class="dish-desc">Creamy buttered scrambled eggs on toasted sourdough, seasoned with fresh herbs.</div>
+          <div class="dish-tags"><span class="dtag">Vegetarian</span></div>
+        </div>
+        <div class="dish-card">
+          <div class="dish-top"><div class="dish-icon">🥑</div><div class="dish-price">€6.00</div></div>
+          <div class="dish-name">Avocado Toast</div>
+          <div class="dish-desc">Smashed avocado on toasted sourdough with chilli flakes, lemon zest, and olive oil drizzle.</div>
+          <div class="dish-tags"><span class="dtag">Vegan</span></div>
+        </div>
+        <div class="dish-card weekend-card">
+          <div class="dish-top"><div class="dish-icon">🌅</div><div class="dish-price">€9.00</div></div>
+          <div class="dish-name">Weekend Breakfast</div>
+          <div class="dish-desc">The full spread — eggs your way, sausage, beans, toast, tomato, and freshly brewed tea or coffee.</div>
+          <div class="dish-tags"><span class="dtag">Weekend Special</span><span class="dtag">Halal</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIDES -->
+    <div class="menu-panel" id="mpanel-sides">
+      <div class="menu-panel-note">Perfect accompaniments to any main</div>
+      <div class="dish-grid dish-grid-sm">
+        <div class="dish-card">
+          <div class="dish-top"><div class="dish-icon">🍚</div><div class="dish-price">€3.00</div></div>
+          <div class="dish-name">Pulao Rice</div>
+          <div class="dish-desc">Lightly spiced basmati rice cooked with whole spices, peas, and a touch of ghee.</div>
+          <div class="dish-tags"><span class="dtag">Vegetarian</span></div>
+        </div>
+        <div class="dish-card">
+          <div class="dish-top"><div class="dish-icon">🍚</div><div class="dish-price">€3.50</div></div>
+          <div class="dish-name">Peshwari Rice</div>
+          <div class="dish-desc">Sweetly fragrant basmati with almonds, coconut, and sultanas — a north-western classic.</div>
+          <div class="dish-tags"><span class="dtag">Vegetarian</span></div>
+        </div>
+        <div class="dish-card">
+          <div class="dish-top"><div class="dish-icon">🫓</div><div class="dish-price">€3.00</div></div>
+          <div class="dish-name">Naan</div>
+          <div class="dish-desc">Traditional tandoor-baked leavened flatbread — soft, pillowy, and perfectly charred.</div>
+          <div class="dish-tags"><span class="dtag">Vegetarian</span></div>
+        </div>
+        <div class="dish-card">
+          <div class="dish-top"><div class="dish-icon">🧄</div><div class="dish-price">€3.00</div></div>
+          <div class="dish-name">Garlic Naan</div>
+          <div class="dish-desc">Freshly baked naan brushed with roasted garlic butter and fresh coriander.</div>
+          <div class="dish-tags"><span class="dtag">Vegetarian</span><span class="dtag">Most Loved</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- THANDAI / LASSI -->
+    <div class="menu-panel" id="mpanel-drinks">
+      <div class="menu-panel-note">Traditional Indian dairy drinks — chilled and freshly prepared</div>
+      <div class="dish-grid dish-grid-sm">
+        <div class="dish-card">
+          <div class="dish-top"><div class="dish-icon">🥭</div><div class="dish-price">€3.90</div></div>
+          <div class="dish-name">Mango Lassi</div>
+          <div class="dish-desc">Ripe Alphonso mango blended with chilled yoghurt — thick, sweet, and utterly refreshing.</div>
+          <div class="dish-tags"><span class="dtag">Signature</span><span class="dtag">Popular</span></div>
+        </div>
+        <div class="dish-card">
+          <div class="dish-top"><div class="dish-icon">🥛</div><div class="dish-price">€2.90</div></div>
+          <div class="dish-name">Sweet Lassi</div>
+          <div class="dish-desc">Chilled yoghurt blended smooth with sugar and a hint of rose water — delicately sweet.</div>
+          <div class="dish-tags"><span class="dtag">Vegetarian</span></div>
+        </div>
+        <div class="dish-card">
+          <div class="dish-top"><div class="dish-icon">🧂</div><div class="dish-price">€2.90</div></div>
+          <div class="dish-name">Salted Lassi</div>
+          <div class="dish-desc">Savoury yoghurt lassi with cumin and fresh mint — a classic digestive cooling drink.</div>
+          <div class="dish-tags"><span class="dtag">Vegetarian</span></div>
+        </div>
+        <div class="dish-card">
+          <div class="dish-top"><div class="dish-icon">🌸</div><div class="dish-price">€4.00</div></div>
+          <div class="dish-name">Saffron Lassi</div>
+          <div class="dish-desc">Luxurious chilled lassi steeped with real saffron threads, cardamom, and crushed pistachios.</div>
+          <div class="dish-tags"><span class="dtag">Premium</span><span class="dtag">Signature</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DESSERTS / MEETHA -->
+    <div class="menu-panel" id="mpanel-desserts">
+      <div class="menu-panel-note">Indian Meetha — traditional sweets to end your meal</div>
+      <div class="dish-grid dish-grid-sm">
+        <div class="dish-card">
+          <div class="dish-top"><div class="dish-icon">🍡</div><div class="dish-price">€3.50</div></div>
+          <div class="dish-name">Gulab Jamun</div>
+          <div class="dish-desc">Soft khoya dumplings soaked in rose and cardamom sugar syrup — warm, fragrant, indulgent.</div>
+          <div class="dish-tags"><span class="dtag">Vegetarian</span><span class="dtag">Popular</span></div>
+        </div>
+        <div class="dish-card">
+          <div class="dish-top"><div class="dish-icon">🥭</div><div class="dish-price">€3.00</div></div>
+          <div class="dish-name">Mango Kulfi</div>
+          <div class="dish-desc">Rich, dense Indian ice cream made with reduced milk and real Alphonso mango pulp.</div>
+          <div class="dish-tags"><span class="dtag">Vegetarian</span></div>
+        </div>
+        <div class="dish-card">
+          <div class="dish-top"><div class="dish-icon">🍚</div><div class="dish-price">€3.50</div></div>
+          <div class="dish-name">Kheer</div>
+          <div class="dish-desc">Creamy rice pudding slow-cooked with milk, saffron, cardamom, and topped with crushed nuts.</div>
+          <div class="dish-tags"><span class="dtag">Vegetarian</span><span class="dtag">Signature</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHRISTMAS SET MENU -->
+    <div class="menu-panel" id="mpanel-xmas">
+      <div class="xmas-banner">
+        <div class="xmas-banner-bg"></div>
+        <div class="xmas-banner-content">
+          <div class="xmas-eyebrow">🎄 Festive Special</div>
+          <div class="xmas-title">Christmas Set Menu</div>
+          <div class="xmas-price">€24.99 <span>per person</span></div>
+          <div class="xmas-kids">Children under 12 · €12.99</div>
+        </div>
+      </div>
+      <div class="xmas-courses">
+        <div class="course-block">
+          <div class="course-label">🍲 Soup</div>
+          <div class="course-items">
+            <div class="course-item"><span class="ci-dot"></span>Sea Food Chowder</div>
+            <div class="course-item"><span class="ci-dot"></span>Grilled Chicken Soup</div>
+          </div>
+        </div>
+        <div class="course-divider"></div>
+        <div class="course-block">
+          <div class="course-label">🍽️ Main Course</div>
+          <div class="course-items">
+            <div class="course-item"><span class="ci-dot"></span>Pasta with Mushrooms</div>
+            <div class="course-item"><span class="ci-dot"></span>Butter Chicken with Rice or Naan</div>
+            <div class="course-item"><span class="ci-dot"></span>Tikka Masala with Rice</div>
+            <div class="course-item"><span class="ci-dot"></span>Subcontinent Curry</div>
+          </div>
+        </div>
+        <div class="course-divider"></div>
+        <div class="course-block">
+          <div class="course-label">🍰 Dessert</div>
+          <div class="course-items">
+            <div class="course-item"><span class="ci-dot"></span>Chocolate Fudge Cake</div>
+            <div class="course-item"><span class="ci-dot"></span>Vanilla Ice Cream</div>
+          </div>
+        </div>
+        <div class="course-divider"></div>
+        <div class="course-block">
+          <div class="course-label">🥂 Drinks</div>
+          <div class="course-items">
+            <div class="course-item"><span class="ci-dot"></span>Glass of Wine</div>
+            <div class="course-item"><span class="ci-dot"></span>Soft Drink</div>
+          </div>
+        </div>
+      </div>
+      <div class="xmas-cta">
+        <a href="tel:+35699932079" class="btn-primary">Book the Festive Menu — 9993 2079</a>
+      </div>
+    </div>
+
+    <div class="menu-cta-wrap reveal" style="margin-top:3rem;">
+      <a href="tel:+35699932079" class="btn-ghost" style="margin-right:1rem;">Call to Enquire</a>
+      <a href="#contact" class="btn-primary">Reserve Your Table</a>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="section-label reveal">What We Offer</div>
+    <h2 class="section-title reveal">An <em>Experience</em> Beyond the Plate</h2>
+    <p class="section-desc reveal">From the moment you arrive, every detail has been considered for your comfort and delight.</p>
+    <div class="exp-grid reveal">
+      <div class="exp-card">
+        <div class="exp-card-icon">🎵</div>
+        <h4>Live Music</h4>
+        <p>Enjoy curated live performances that set the perfect mood for your evening.</p>
+      </div>
+      <div class="exp-card">
+        <div class="exp-card-icon">🍷</div>
+        <h4>Premium Bar</h4>
+        <p>An extensive selection of wines, spirits, beers, and artisan cocktails.</p>
+      </div>
+      <div class="exp-card">
+        <div class="exp-card-icon">🌿</div>
+        <h4>Outdoor Seating</h4>
+        <p>Dine al fresco under the Mediterranean sky — views included.</p>
+      </div>
+      <div class="exp-card">
+        <div class="exp-card-icon">🤝</div>
+        <h4>Private Catering</h4>
+        <p>Bespoke catering for events, parties, and corporate gatherings.</p>
+      </div>
+      <div class="exp-card">
+        <div class="exp-card-icon">🌱</div>
+        <h4>Organic & Vegan</h4>
+        <p>A thoughtful selection of plant-based and organic dishes for every dietary need.</p>
+      </div>
+      <div class="exp-card">
+        <div class="exp-card-icon">👨‍👩‍👧</div>
+        <h4>Family Friendly</h4>
+        <p>High chairs, a dedicated kids' menu, and a warm welcome for little ones.</p>
+      </div>
+      <div class="exp-card">
+        <div class="exp-card-icon">♿</div>
+        <h4>Fully Accessible</h4>
+        <p>Wheelchair-accessible car park, hearing loop, gender-neutral facilities, and Braille menus.</p>
+      </div>
+      <div class="exp-card">
+        <div class="exp-card-icon">📡</div>
+        <h4>Free Wi-Fi</h4>
+        <p>Stay connected with complimentary high-speed Wi-Fi throughout the restaurant.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="container">
+    <div class="section-label reveal">Guest Voices</div>
+    <h2 class="section-title reveal">What Our <em>Guests</em> Say</h2>
+    <p class="section-desc reveal">360 reviews and counting — here's why our guests keep coming back.</p>
+  </div>
+  <div class="reviews-rail-outer">
+    <div class="reviews-rail" id="reviewsRail">
+      <!-- Cards duplicated for seamless loop -->
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"The best Asian food we've ever had! The staff is very attentive to every detail. The food is excellent, and the cocktails were great. The portions are very generous!"</p>
+        <div class="review-author">
+          <div class="review-avatar">SR</div>
+          <div>
+            <div class="review-name">Sofia Rodrigues</div>
+            <div class="review-date">9 months ago</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"As a Muslim traveller in Europe, finding Halal food with great taste is not always easy — but discovering Signature Restaurant was truly a blessing. Absolutely delicious."</p>
+        <div class="review-author">
+          <div class="review-avatar">MH</div>
+          <div>
+            <div class="review-name">Muhammad Haroon</div>
+            <div class="review-date">10 months ago · Local Guide</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"We revisited during a brief stop in St Paul's Bay, and it once again exceeded expectations. From the friendly door staff to the warm reception — consistently brilliant."</p>
+        <div class="review-author">
+          <div class="review-avatar">AK</div>
+          <div>
+            <div class="review-name">Aisha Kazem</div>
+            <div class="review-date">4 months ago · Local Guide</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Incredible Indian food right here in Malta. The Biryani was aromatic and perfectly spiced. Service was impeccable and the atmosphere was cosy yet vibrant. Will definitely return!"</p>
+        <div class="review-author">
+          <div class="review-avatar">LP</div>
+          <div>
+            <div class="review-name">Laura P.</div>
+            <div class="review-date">6 months ago</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"The garlic naan was out of this world! Paired with the butter chicken — pure perfection. This place is a hidden gem in St Paul's Bay. Highly recommend to anyone visiting Malta."</p>
+        <div class="review-author">
+          <div class="review-avatar">TG</div>
+          <div>
+            <div class="review-name">Thomas G.</div>
+            <div class="review-date">7 months ago</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Such a gem! The cocktails were creative and delicious, and the Indian food was authentic and full of flavour. The women-owned vibe comes through — it's a warm, welcoming place."</p>
+        <div class="review-author">
+          <div class="review-avatar">CM</div>
+          <div>
+            <div class="review-name">Carla M.</div>
+            <div class="review-date">5 months ago</div>
+          </div>
+        </div>
+      </div>
+      <!-- Duplicate set for seamless animation -->
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"The best Asian food we've ever had! The staff is very attentive to every detail. The food is excellent, and the cocktails were great. The portions are very generous!"</p>
+        <div class="review-author">
+          <div class="review-avatar">SR</div>
+          <div>
+            <div class="review-name">Sofia Rodrigues</div>
+            <div class="review-date">9 months ago</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"As a Muslim traveller in Europe, finding Halal food with great taste is not always easy — but discovering Signature Restaurant was truly a blessing. Absolutely delicious."</p>
+        <div class="review-author">
+          <div class="review-avatar">MH</div>
+          <div>
+            <div class="review-name">Muhammad Haroon</div>
+            <div class="review-date">10 months ago · Local Guide</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"We revisited during a brief stop in St Paul's Bay, and it once again exceeded expectations. From the friendly door staff to the warm reception — consistently brilliant."</p>
+        <div class="review-author">
+          <div class="review-avatar">AK</div>
+          <div>
+            <div class="review-name">Aisha Kazem</div>
+            <div class="review-date">4 months ago · Local Guide</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Incredible Indian food right here in Malta. The Biryani was aromatic and perfectly spiced. Service was impeccable and the atmosphere was cosy yet vibrant. Will definitely return!"</p>
+        <div class="review-author">
+          <div class="review-avatar">LP</div>
+          <div>
+            <div class="review-name">Laura P.</div>
+            <div class="review-date">6 months ago</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"The garlic naan was out of this world! Paired with the butter chicken — pure perfection. This place is a hidden gem in St Paul's Bay. Highly recommend to anyone visiting Malta."</p>
+        <div class="review-author">
+          <div class="review-avatar">TG</div>
+          <div>
+            <div class="review-name">Thomas G.</div>
+            <div class="review-date">7 months ago</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Such a gem! The cocktails were creative and delicious, and the Indian food was authentic and full of flavour. The women-owned vibe comes through — it's a warm, welcoming place."</p>
+        <div class="review-author">
+          <div class="review-avatar">CM</div>
+          <div>
+            <div class="review-name">Carla M.</div>
+            <div class="review-date">5 months ago</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AMENITIES -->
+<section id="amenities">
+  <div class="container">
+    <div class="section-label reveal">Facilities & Features</div>
+    <h2 class="section-title reveal">Everything You <em>Need</em></h2>
+    <p class="section-desc reveal">Thoughtfully equipped for a seamless, comfortable dining experience.</p>
+    <div class="amenities-tabs reveal">
+      <button class="amenity-tab active" data-panel="dining">Dining</button>
+      <button class="amenity-tab" data-panel="drinks">Drinks</button>
+      <button class="amenity-tab" data-panel="access">Accessibility</button>
+      <button class="amenity-tab" data-panel="facilities">Facilities</button>
+      <button class="amenity-tab" data-panel="payments">Payments</button>
+    </div>
+    <div class="amenity-panel active" id="panel-dining">
+      <div class="amenity-item"><span class="amenity-icon">🍽️</span><span class="amenity-name">Dine-in & Takeaway</span></div>
+      <div class="amenity-item"><span class="amenity-icon">🌿</span><span class="amenity-name">Halal Food</span></div>
+      <div class="amenity-item"><span class="amenity-icon">🥗</span><span class="amenity-name">Vegan Options</span></div>
+      <div class="amenity-item"><span class="amenity-icon">🌱</span><span class="amenity-name">Vegetarian Options</span></div>
+      <div class="amenity-item"><span class="amenity-icon">🥦</span><span class="amenity-name">Organic Dishes</span></div>
+      <div class="amenity-item"><span class="amenity-icon">🌅</span><span class="amenity-name">Outdoor Seating</span></div>
+      <div class="amenity-item"><span class="amenity-icon">🍽️</span><span class="amenity-name">Salad Bar</span></div>
+      <div class="amenity-item"><span class="amenity-icon">🥘</span><span class="amenity-name">Small Plates</span></div>
+      <div class="amenity-item"><span class="amenity-icon">🧑‍🍳</span><span class="amenity-name">Catering Service</span></div>
+      <div class="amenity-item"><span class="amenity-icon">🍱</span><span class="amenity-name">Counter Service</span></div>
+    </div>
+    <div class="amenity-panel" id="panel-drinks">
+      <div class="amenity-item"><span class="amenity-icon">🍸</span><span class="amenity-name">Cocktails</span></div>
+      <div class="amenity-item"><span class="amenity-icon">🍺</span><span class="amenity-name">Great Beer Selection</span></div>
+      <div class="amenity-item"><span class="amenity-icon">🍷</span><span class="amenity-name">Great Wine List</span></div>
+      <div class="amenity-item"><span class="amenity-icon">☕</span><span class="amenity-name">Great Coffee</span></div>
+      <div class="amenity-item"><span class="amenity-icon">🍵</span><span class="amenity-name">Great Tea Selection</span></div>
+      <div class="amenity-item"><span class="amenity-icon">🍾</span><span class="amenity-name">Spirits</span></div>
+      <div class="amenity-item"><span class="amenity-icon">🎉</span><span class="amenity-name">Happy Hour Drinks</span></div>
+      <div class="amenity-item"><span class="amenity-icon">🌙</span><span class="amenity-name">Late-Night Food</span></div>
+    </div>
+    <div class="amenity-panel" id="panel-access">
+      <div class="amenity-item"><span class="amenity-icon">🦽</span><span class="amenity-name">Wheelchair-Accessible Car Park</span></div>
+      <div class="amenity-item"><span class="amenity-icon">🔊</span><span class="amenity-name">Assistive Hearing Loop</span></div>
+      <div class="amenity-item"><span class="amenity-icon">📖</span><span class="amenity-name">Braille Menu</span></div>
+      <div class="amenity-item"><span class="amenity-icon">⚧</span><span class="amenity-name">Gender-Neutral Toilets</span></div>
+      <div class="amenity-item"><span class="amenity-icon">🏳️‍🌈</span><span class="amenity-name">LGBTQ+ Friendly</span></div>
+      <div class="amenity-item"><span class="amenity-icon">👩</span><span class="amenity-name">Women-Owned</span></div>
+    </div>
+    <div class="amenity-panel" id="panel-facilities">
+      <div class="amenity-item"><span class="amenity-icon">📶</span><span class="amenity-name">Free Wi-Fi</span></div>
+      <div class="amenity-item"><span class="amenity-icon">🍸</span><span class="amenity-name">Bar on Site</span></div>
+      <div class="amenity-item"><span class="amenity-icon">🚻</span><span class="amenity-name">Toilets</span></div>
+      <div class="amenity-item"><span class="amenity-icon">🎵</span><span class="amenity-name">Live Music</span></div>
+      <div class="amenity-item"><span class="amenity-icon">📺</span><span class="amenity-name">Sport Screens</span></div>
+      <div class="amenity-item"><span class="amenity-icon">🪑</span><span class="amenity-name">High Chairs</span></div>
+      <div class="amenity-item"><span class="amenity-icon">🅿️</span><span class="amenity-name">Free Parking Lot</span></div>
+      <div class="amenity-item"><span class="amenity-icon">🛎️</span><span class="amenity-name">Table Service</span></div>
+    </div>
+    <div class="amenity-panel" id="panel-payments">
+      <div class="amenity-item"><span class="amenity-icon">💳</span><span class="amenity-name">Credit Cards</span></div>
+      <div class="amenity-item"><span class="amenity-icon">💳</span><span class="amenity-name">Debit Cards</span></div>
+      <div class="amenity-item"><span class="amenity-icon">📱</span><span class="amenity-name">NFC / Mobile Pay</span></div>
+      <div class="amenity-item"><span class="amenity-icon">📅</span><span class="amenity-name">Reservations Accepted</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-label reveal">Find Us</div>
+    <h2 class="section-title reveal">Visit & <em>Reserve</em></h2>
+    <p class="section-desc reveal">We look forward to welcoming you. Walk in or reserve your table — the choice is yours.</p>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <div class="status-badge"><div class="status-dot"></div>Opens 11:00 AM Daily</div>
+        <div class="info-block">
+          <div class="info-label">Address</div>
+          <div class="info-value">L-Alka, San Pawl il-Baħar<br>FNT 1011, Malta</div>
+          <div class="info-sub">Located within Topaz Hotel · St Paul's Bay</div>
+        </div>
+        <div class="info-block">
+          <div class="info-label">Telephone</div>
+          <div class="info-value"><a href="tel:+35699932079" style="color:var(--ivory);text-decoration:none;transition:color 0.3s;" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--ivory)'">+356 9993 2079</a></div>
+          <div class="info-sub">Reservations welcome by phone</div>
+        </div>
+        <div class="info-block">
+          <div class="info-label">Opening Hours</div>
+          <div class="hours-row today"><span class="day">Monday</span><span>11:00 AM – Late</span></div>
+          <div class="hours-row"><span class="day">Tuesday</span><span>11:00 AM – Late</span></div>
+          <div class="hours-row"><span class="day">Wednesday</span><span>11:00 AM – Late</span></div>
+          <div class="hours-row"><span class="day">Thursday</span><span>11:00 AM – Late</span></div>
+          <div class="hours-row"><span class="day">Friday</span><span>11:00 AM – Late</span></div>
+          <div class="hours-row"><span class="day">Saturday</span><span>11:00 AM – Late</span></div>
+          <div class="hours-row"><span class="day">Sunday</span><span>11:00 AM – Late</span></div>
+        </div>
+        <a href="https://www.google.com/maps/dir/?api=1&destination=Signature+Restaurant+Cafe+Malta" target="_blank" class="btn-ghost" style="font-size:0.62rem;">Get Directions →</a>
+      </div>
+      <div class="contact-form-wrap reveal">
+        <div class="form-title">Reserve Your Table</div>
+        <div class="form-subtitle">Fill in your details and we'll confirm your reservation</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="Maria" id="fname">
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Borg" id="lname">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="maria@example.com" id="email">
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="+356 xxxx xxxx" id="phone">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Date</label>
+            <input type="date" id="resdate">
+          </div>
+          <div class="form-group">
+            <label>Time</label>
+            <select id="restime">
+              <option value="">Select time</option>
+              <option>11:00 AM</option>
+              <option>12:00 PM</option>
+              <option>1:00 PM</option>
+              <option>2:00 PM</option>
+              <option>7:00 PM</option>
+              <option>7:30 PM</option>
+              <option>8:00 PM</option>
+              <option>8:30 PM</option>
+              <option>9:00 PM</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Party Size</label>
+          <select id="guests">
+            <option value="">Select guests</option>
+            <option>1 Guest</option>
+            <option>2 Guests</option>
+            <option>3 Guests</option>
+            <option>4 Guests</option>
+            <option>5 Guests</option>
+            <option>6 Guests</option>
+            <option>7+ Guests (Group)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Special Requests (optional)</label>
+          <textarea id="notes" placeholder="Dietary requirements, special occasions, accessibility needs…"></textarea>
+        </div>
+        <button class="form-submit" id="reserveBtn">Confirm Reservation</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Signature<span>Restaurant & Cafe Malta</span></div>
+    <ul class="footer-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="social-row">
+      <a href="#" class="social-btn" aria-label="Facebook">f</a>
+      <a href="#" class="social-btn" aria-label="Instagram">in</a>
+      <a href="tel:+35699932079" class="social-btn" aria-label="Call">☎</a>
+    </div>
+  </div>
+  <hr class="footer-divider" style="max-width:1180px;margin:2rem auto 1.5rem;border:none;border-top:1px solid rgba(201,162,39,0.06);">
+  <div class="footer-bottom">
+    <div class="footer-bottom-txt">L-Alka, San Pawl il-Baħar FNT 1011 · Topaz Hotel · +356 9993 2079</div>
+    <div class="footer-bottom-txt">© 2025 Signature Restaurant & Cafe Malta. All rights reserved.</div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div id="toast">✓ Reservation request sent! We'll be in touch shortly.</div>
+
+<script>
+  // Navbar scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), 100);
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => revealObserver.observe(el));
+
+  // Menu tabs
+  document.querySelectorAll('.menu-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById('mpanel-' + tab.dataset.menu).classList.add('active');
+    });
+  });
+
+  // Amenity tabs
+  document.querySelectorAll('.amenity-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.amenity-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.amenity-panel').forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById('panel-' + tab.dataset.panel).classList.add('active');
+    });
+  });
+
+  // Hamburger menu
+  const hamBtn = document.getElementById('hamBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const mobileClose = document.getElementById('mobileClose');
+  hamBtn.addEventListener('click', () => mobileMenu.classList.add('open'));
+  mobileClose.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  document.querySelectorAll('.mob-link').forEach(l => {
+    l.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  });
+
+  // Reserve form
+  document.getElementById('reserveBtn').addEventListener('click', () => {
+    const fname = document.getElementById('fname').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const resdate = document.getElementById('resdate').value;
+    const restime = document.getElementById('restime').value;
+    const guests = document.getElementById('guests').value;
+    if (!fname || !email || !resdate || !restime || !guests) {
+      showToast('Please fill in all required fields.', true);
+      return;
+    }
+    showToast('✓ Reservation request sent! We\'ll be in touch shortly.');
+    document.querySelectorAll('#contact input, #contact select, #contact textarea').forEach(el => el.value = '');
+  });
+
+  function showToast(msg, error) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.style.background = error ? '#B8401A' : 'var(--gold)';
+    toast.style.color = 'var(--midnight)';
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 4000);
+  }
+
+  // Highlight today
+  const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const today = days[new Date().getDay()];
+  document.querySelectorAll('.hours-row').forEach(row => {
+    if (row.querySelector('.day') && row.querySelector('.day').textContent === today) {
+      row.classList.add('today');
+    } else {
+      row.classList.remove('today');
+    }
+  });
+</script>
+</body>
+</html>
